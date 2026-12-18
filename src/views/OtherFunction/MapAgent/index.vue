@@ -3,7 +3,10 @@
   <div class="map-agent">
     <header class="map-agent-header">
       <div>
-        <h2>地图问答</h2>
+        <div class="map-agent-title">
+          <h2>地图问答</h2>
+          <MapAgentGuide />
+        </div>
         <span>采样点查询</span>
       </div>
       <router-link to="/deepSeek">返回智能问答</router-link>
@@ -53,11 +56,12 @@
 
 <script>
 import MapAgentChat from "./MapAgentChat.vue";
+import MapAgentGuide from "./MapAgentGuide.vue";
 import MapAgentMap from "./MapAgentMap.vue";
 
 export default {
   name: "MapAgent",
-  components: { MapAgentChat, MapAgentMap },
+  components: { MapAgentChat, MapAgentGuide, MapAgentMap },
   data() {
     return {
       queried: false,
@@ -104,6 +108,11 @@ export default {
   border: 1px solid var(--app-edge);
   border-radius: 14px;
   background: var(--app-surface);
+}
+.map-agent-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 .map-agent h2,
 .map-agent h3 {
