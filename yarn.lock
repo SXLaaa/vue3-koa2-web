@@ -850,6 +850,11 @@ ktx-parse@^0.7.0:
   resolved "https://registry.npmmirror.com/ktx-parse/-/ktx-parse-0.7.1.tgz"
   integrity sha512-FeA3g56ksdFNwjXJJsc1CCc7co+AJYDp6ipIp878zZ2bU8kWROatLYf39TQEd4/XRSUvBXovQ8gaVKWPXsCLEQ==
 
+leaflet@1.9.4:
+  version "1.9.4"
+  resolved "https://registry.npmjs.org/leaflet/-/leaflet-1.9.4.tgz"
+  integrity sha512-nxS1ynzJOmOlHp+iL3FyWqK89GtNL8U8rvlMOsQdTTssxZwCXh8N2NB3GDQOL+YR3XnWyZAxwQixURb+FA74PA==
+
 lerc@^2.0.0:
   version "2.0.0"
   resolved "https://registry.npmmirror.com/lerc/-/lerc-2.0.0.tgz"

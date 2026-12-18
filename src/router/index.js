@@ -11,6 +11,7 @@ import Home from "@/components/Home.vue";
 import storage from "./../utils/storage";
 import API from "./../api";
 import utils from "./../utils/utils";
+import mapAgentRoute from "@/views/OtherFunction/MapAgent/route";
 import { ROUTE_WHITELIST } from "@/utils/ConfigFile.js"; // 引入全局白名单
 
 const routes = [
@@ -61,6 +62,7 @@ const routes = [
         },
         component: () => import("@/components/OtherFunction/deepSeek.vue"),
       },
+      mapAgentRoute,
       {
         name: "PowerChart",
         path: "/PowerChart",

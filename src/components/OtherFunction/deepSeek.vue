@@ -1,3 +1,4 @@
+<!-- @Description: 智能问答页面，提供文字对话与地图问答入口。 -->
 <template>
   <div class="deepseek-page">
     <div class="deepseek-shell">
@@ -15,6 +16,7 @@
             <button class="deploy-entry" @click="openDeployGuide">
               查看阿里云部署手册
             </button>
+            <router-link class="deploy-entry" :to="{ name: 'MapAgent' }">地图问答</router-link>
           </div>
         </div>
         <div class="hero-metrics">

@@ -120,6 +120,8 @@ import TreeMenu from "./TreeMenu.vue";
 import BreadCrumb from "./BreadCrumb.vue";
 import logPicture from "./logPicture.vue";
 import ThemeSwitch from "@/components/ThemeSwitch.vue";
+import mapAgentRoute from "@/views/OtherFunction/MapAgent/route";
+import { addMapAgentMenu } from "@/views/OtherFunction/MapAgent/menu";
 
 const photoOcrMenu = {
   path: "/other-function/photo-ocr",
@@ -138,7 +140,6 @@ export default {
       userInfo: this.$store.state.userInfo,
       noticeCount: 0,
       menuList: [],
-      activeMenu: location.hash.slice(1),
       showModal: false,
       userForm: {
         userName: this.$store.state.userInfo.userName,
@@ -169,14 +170,18 @@ export default {
     isCollapse() {
       return this.isCodeLab ? this.codeLabSidebarCollapsed : this.sidebarCollapsed;
     },
+    activeMenu() {
+      return this.$route.name === mapAgentRoute.name ? mapAgentRoute.path : this.$route.path;
+    },
     sidebarMenus() {
-      const learningTools = this.menuList.find((menu) => menu.path === "/other-function");
-      if (!learningTools) return this.menuList;
+      const menuList = addMapAgentMenu(this.menuList);
+      const learningTools = menuList.find((menu) => menu.path === "/other-function");
+      if (!learningTools) return menuList;
 
       const children = learningTools.children || [];
-      const configuredOcr = this.menuList.find((menu) => menu.path === photoOcrMenu.path);
+      const configuredOcr = menuList.find((menu) => menu.path === photoOcrMenu.path);
       const alreadyGrouped = children.some((menu) => menu.path === photoOcrMenu.path);
-      return this.menuList
+      return menuList
         .filter((menu) => menu.path !== photoOcrMenu.path)
         .map((menu) => menu === learningTools && !alreadyGrouped
           ? { ...menu, children: [...children, configuredOcr || photoOcrMenu] }
